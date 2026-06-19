@@ -1,4 +1,21 @@
-void main() {}
+void main() {
+  List<Vehiculo> vehiculos = [
+    Carro("ferrari", "Roma Spider", 2022, "activo", 2),
+    Moto("Mt09", "Hyper Naked", 2025, "activo", 890),
+  ];
+  for (Vehiculo vehiculo in vehiculos) {
+    vehiculo.mostrarInfo();
+    print('costo del servicio. ${vehiculo.calcularCostoServicio()}');
+
+    if (vehiculo is Carro) {
+      print('¿Es familiar?: ${vehiculo.esFamiliar()}');
+    }
+
+    if (vehiculo is Moto) {
+      print('¿Alta cilindrda?: ${vehiculo.esAltaCilindraje()}');
+    }
+  }
+}
 
 class Vehiculo {
   String? marca;
@@ -43,6 +60,10 @@ class Carro extends Vehiculo {
 
   @override
   void mostrarInfo() {
+    print('marca: ${this.marca}');
+    print('modelo: ${this.modelo}');
+    print('anio: ${this.anio}');
+    print('estado: ${this.estado}');
     print('numeroPuertas: ${this.numeroPuertas}');
   }
 
@@ -83,6 +104,10 @@ class Moto extends Vehiculo {
 
   @override
   void mostrarInfo() {
+    print('marca: ${this.marca}');
+    print('modelo: ${this.modelo}');
+    print('anio: ${this.anio}');
+    print('estado: ${this.estado}');
     print('cilindraje: ${this.cilindraje}');
   }
 
