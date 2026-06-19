@@ -21,7 +21,12 @@ class Vehiculo {
     this.estado = estado;
   }
 
-  void mostrarInfo() {}
+  void mostrarInfo() {
+    print('marca: ${this.marca}');
+    print('modelo: ${this.modelo}');
+    print('anio: ${this.anio}');
+    print('estado: ${this.estado}');
+  }
 
   double calcularCostoServicio() {
     return 0;
@@ -38,16 +43,12 @@ class Carro extends Vehiculo {
 
   @override
   void mostrarInfo() {
-    print('marca: ${this.marca}');
-    print('modelo: ${this.modelo}');
-    print('anio: ${this.anio}');
-    print('estado: ${this._estado}');
     print('numeroPuertas: ${this.numeroPuertas}');
   }
 
   @override
   double calcularCostoServicio() {
-    if (this._estado == 'inactivo') {
+    if (this.estado == 'inactivo') {
       print('Vehiculo no disponible para servicio');
       return 0;
     }
@@ -65,6 +66,46 @@ class Carro extends Vehiculo {
 
   bool esFamiliar() {
     if (this.numeroPuertas! > 4) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+}
+
+class Moto extends Vehiculo {
+  int? cilindraje;
+
+  Moto(String marca, String modelo, int anio, String estado, int cilindraje)
+    : super(marca, modelo, anio, estado) {
+    this.cilindraje = cilindraje;
+  }
+
+  @override
+  void mostrarInfo() {
+    print('cilindraje: ${this.cilindraje}');
+  }
+
+  @override
+  double calcularCostoServicio() {
+    if (this.estado == 'inactivo') {
+      print('moto no disponible para servicio');
+      return 0;
+    }
+    double costo = 30000;
+    if (this.cilindraje! > 200) {
+      costo += 25000;
+    } else {
+      costo += 10000;
+    }
+    if (this.anio! > 5) {
+      costo += 10000;
+    }
+    return costo;
+  }
+
+  bool esAltaCilindraje() {
+    if (this.cilindraje! > 200) {
       return true;
     } else {
       return false;
